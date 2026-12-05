@@ -15,6 +15,3 @@ flutter_launcher_icons:
     generate: true
     image_path: assets/icon/app_icon_rounded.png
     icon_size: 256
-  macos:
-    generate: true
-    image_path: assets/icon/app_icon_macos.png
