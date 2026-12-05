@@ -29,3 +29,8 @@ flutter:
     - assets/images/
     - assets/images/projects/
     - assets/resume/
+
+  fonts:
+    - family: BrandIcons
+      fonts:
+        - asset: assets/fonts/BrandIcons.otf

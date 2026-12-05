@@ -41,7 +41,7 @@ The release build is written to `build/web`.
 | Resume PDF | `assets/resume/resume.pdf` |
 | Theme colours | `lib/core/theme/app_colors.dart` |
 | Fonts and text styles | `lib/core/theme/app_theme.dart` |
-| Page title and meta description | `web/index.html` |
+| Page title, meta tags, link preview and loading splash | `web/index.html`, `web/og-image.jpg` |
 
 ## Project structure
 
@@ -58,3 +58,7 @@ lib/
 ```
 
 State is kept in Cubits: `NavigationCubit` tracks the active section, scroll progress and back-to-top visibility, and `TypewriterCubit` drives the rotating role text. Hover effects and looping animations are local to their widgets.
+
+## Credits
+
+The LinkedIn and WhatsApp icons in `assets/fonts/BrandIcons.otf` are a subset of [Font Awesome Free](https://fontawesome.com) (icons CC BY 4.0, font SIL OFL 1.1).

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme/brand_icons.dart';
 import 'models/models.dart';
 
 abstract final class PortfolioData {
@@ -273,12 +274,12 @@ abstract final class PortfolioData {
     SocialLink(
       label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/gaurav-attri-0456b51b4',
-      icon: Icons.work_outline_rounded,
+      icon: BrandIcons.linkedin,
     ),
     SocialLink(
       label: 'WhatsApp',
       url: 'https://wa.me/$whatsappNumber',
-      icon: Icons.chat_outlined,
+      icon: BrandIcons.whatsapp,
     ),
     SocialLink(
       label: 'Email',
