@@ -1,12 +1,11 @@
 {
-    "name": "portfolio",
-    "short_name": "portfolio",
+    "name": "Gaurav Attri · Flutter Developer",
+    "short_name": "Gaurav Attri",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#071526",
     "theme_color": "#071526",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "description": "Portfolio of Gaurav Attri, a Flutter Developer building Android and iOS apps.",
     "prefer_related_applications": false,
     "icons": [
         {
