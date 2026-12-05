@@ -37,7 +37,7 @@ class _HomeView extends StatelessWidget {
   const _HomeView();
 
   void _downloadResume() =>
-      downloadFile(PortfolioData.resumePath, PortfolioData.resumeFileName);
+      downloadAsset(PortfolioData.resumeAsset, PortfolioData.resumeFileName);
 
   Widget _sectionFor(PortfolioSection section) => switch (section) {
     PortfolioSection.home => HeroSection(onResumePressed: _downloadResume),

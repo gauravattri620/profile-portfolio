@@ -1,8 +1,10 @@
+import 'dart:ui_web' as ui_web;
+
 import 'package:web/web.dart' as web;
 
-Future<void> downloadFile(String path, String fileName) async {
+Future<void> downloadAsset(String assetPath, String fileName) async {
   final anchor = web.HTMLAnchorElement()
-    ..href = path
+    ..href = ui_web.assetManager.getAssetUrl(assetPath)
     ..download = fileName
     ..style.display = 'none';
   web.document.body?.append(anchor);

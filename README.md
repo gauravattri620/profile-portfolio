@@ -38,7 +38,7 @@ The release build is written to `build/web`.
 | What | Where |
 |---|---|
 | Name, roles, bio, stats, skills, projects, experience, social links | `lib/data/portfolio_data.dart` |
-| Resume PDF | `web/resume.pdf` |
+| Resume PDF | `assets/resume/resume.pdf` |
 | Theme colours | `lib/core/theme/app_colors.dart` |
 | Fonts and text styles | `lib/core/theme/app_theme.dart` |
 | Page title and meta description | `web/index.html` |

@@ -3,58 +3,69 @@ import 'package:flutter/material.dart';
 import 'models/models.dart';
 
 abstract final class PortfolioData {
-  static const name = 'Your Name';
-  static const initials = 'YN';
-  static const email = 'you@example.com';
+  static const name = 'Gaurav Attri';
+  static const initials = 'GA';
+  static const email = 'gauravattri620@gmail.com';
 
-  static const whatsappNumber = '910000000000';
+  static const whatsappNumber = '919815759556';
   static const whatsappGreeting =
       "Hi! I came across your portfolio and I'd love to connect.";
   static String get whatsappChatUrl =>
       'https://wa.me/$whatsappNumber?text=${Uri.encodeComponent(whatsappGreeting)}';
 
-  static const resumePath = 'resume.pdf';
-  static const resumeFileName = 'Your_Name_Resume.pdf';
+  static const resumeAsset = 'assets/resume/resume.pdf';
+  static const resumeFileName = 'Gaurav_Attri_Resume.pdf';
 
   static const roles = [
-    'Flutter Developer',
+    'Senior Flutter Developer',
     'Mobile App Engineer',
     'Cross-Platform Specialist',
-    'UI/UX Enthusiast',
   ];
 
   static const tagline =
-      'I build fast, beautiful apps for Android, iOS and the web with Flutter & Dart, '
-      'from pixel-perfect UI to production-ready architecture.';
+      'I build fast, polished apps for Android and iOS with Flutter, '
+      'backed by 4+ years of shipping mobile apps from idea to the store.';
 
   static const about =
-      "I'm a Flutter developer who enjoys turning ideas into polished products. "
-      'I care about clean architecture, smooth animations and apps that feel native on every platform. '
-      'Replace this paragraph with a short story about you: what you build, how you work, '
-      "and what kind of role or project you're looking for next.";
+      "I'm a Senior Flutter Developer at One5Lab in Mohali, Punjab. "
+      'I started out in Android development in 2022, shipping several apps to the Play Store, '
+      'before moving to Flutter in 2024. My first Flutter project, ANRML, I built single-handedly '
+      'from an empty repo to a live release. Today I build cross-platform apps with a focus on '
+      'clean architecture, smooth UI and reliable releases.';
 
   static const stats = [
-    Stat(value: '3+', label: 'Years of experience'),
-    Stat(value: '15+', label: 'Apps shipped'),
-    Stat(value: '100K+', label: 'Users reached'),
+    Stat(value: '4+', label: 'Years of experience'),
+    Stat(value: '20+', label: 'Apps built'),
+    Stat(value: '5+', label: 'Apps live on the stores'),
   ];
 
   static const skills = [
     'Flutter',
     'Dart',
-    'Firebase',
-    'REST & GraphQL',
-    'Bloc',
-    'Riverpod',
-    'Provider',
-    'Clean Architecture',
-    'Animations',
-    'Unit & Widget Testing',
-    'CI/CD',
-    'Git',
     'Kotlin',
-    'Swift',
+    'Java',
+    'Jetpack Compose',
+    'XML Layouts',
+    'Bloc',
+    'Provider',
+    'GetX',
+    'Riverpod',
+    'Clean Architecture',
+    'MVVM',
+    'Dependency Injection',
+    'Firebase',
+    'REST APIs',
+    'Dio / Retrofit',
+    'Local Storage (Hive, SQLite, Room)',
+    'Push Notifications (FCM)',
+    'Google Maps & Location',
+    'Payment Gateways',
+    'Platform Channels',
+    'Coroutines & Flow',
+    'Animations',
+    'Play Store & App Store',
     'Figma',
+    'Git',
   ];
 
   static const projects = [
@@ -79,29 +90,33 @@ abstract final class PortfolioData {
 
   static const experience = [
     Experience(
-      role: 'Flutter Developer',
-      company: 'Company Name',
-      period: '2024 – Present',
+      role: 'Senior Flutter Developer',
+      company: 'One5Lab · Mohali, Punjab',
+      period: 'Sep 2025 – Present',
       summary:
-          'What you shipped, the team you worked with and the impact you made.',
+          'Joined as a Flutter Developer and was promoted to Senior Flutter Developer, '
+          'building and shipping cross-platform apps with Flutter.',
     ),
     Experience(
-      role: 'Junior Mobile Developer',
-      company: 'Previous Company',
-      period: '2022 – 2024',
-      summary: 'Key responsibilities and achievements in this role.',
+      role: 'Junior Android Developer',
+      company: 'Chunky Brains · Mohali, Punjab',
+      period: 'Jul 2022 – Sep 2025',
+      summary:
+          'Built multiple Android apps, several of them live on the Play Store. '
+          'Moved into Flutter in 2024 and single-handedly took ANRML from scratch to a live release.',
+    ),
+    Experience(
+      role: 'Android Developer Intern',
+      company: 'Chunky Brains · Mohali, Punjab',
+      period: 'Apr 2022 – Jun 2022',
+      summary: 'Three-month internship where I started my journey in Android app development.',
     ),
   ];
 
   static const socials = [
     SocialLink(
-      label: 'GitHub',
-      url: 'https://github.com/',
-      icon: Icons.code_rounded,
-    ),
-    SocialLink(
       label: 'LinkedIn',
-      url: 'https://linkedin.com/',
+      url: 'https://www.linkedin.com/in/gaurav-attri-0456b51b4',
       icon: Icons.work_outline_rounded,
     ),
     SocialLink(

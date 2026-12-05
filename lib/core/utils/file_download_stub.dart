@@ -1,4 +1,2 @@
-import 'package:url_launcher/url_launcher.dart';
-
-Future<void> downloadFile(String path, String fileName) =>
-    launchUrl(Uri.parse(path));
+Future<void> downloadAsset(String assetPath, String fileName) =>
+    throw UnsupportedError('Asset downloads are only supported on the web.');
