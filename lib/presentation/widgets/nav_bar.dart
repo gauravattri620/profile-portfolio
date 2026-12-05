@@ -10,7 +10,6 @@ import '../../data/portfolio_data.dart';
 import '../navigation/navigation_cubit.dart';
 import '../navigation/navigation_state.dart';
 import '../navigation/portfolio_section.dart';
-import 'gradient_text.dart';
 import 'hover_builder.dart';
 import 'pill_button.dart';
 
@@ -57,7 +56,7 @@ class NavBar extends StatelessWidget {
             children: [
               _Logo(onTap: () => context.read<NavigationCubit>().backToTop()),
               const Spacer(),
-              if (mobile)
+              if (context.useCompactNav)
                 IconButton(
                   icon: const Icon(
                     Icons.menu_rounded,
@@ -89,16 +88,91 @@ class _Logo extends StatelessWidget {
 
   final VoidCallback onTap;
 
+  static const _duration = Duration(milliseconds: 350);
+
   @override
   Widget build(BuildContext context) {
-    return HoverBuilder(
-      onTap: onTap,
-      builder: (context, hovered) => AnimatedRotation(
-        turns: hovered ? 0.03 : 0,
-        duration: const Duration(milliseconds: 250),
-        child: GradientText(
-          '<${PortfolioData.initials} />',
-          style: AppText.heading(22),
+    final visible = context.select(
+      (NavigationCubit c) => c.state.activeSection != PortfolioSection.home,
+    );
+
+    return IgnorePointer(
+      ignoring: !visible,
+      child: AnimatedOpacity(
+        opacity: visible ? 1 : 0,
+        duration: _duration,
+        curve: Curves.easeOut,
+        child: AnimatedSlide(
+          offset: visible ? Offset.zero : const Offset(-0.08, 0),
+          duration: _duration,
+          curve: Curves.easeOutCubic,
+          child: Semantics(
+            button: true,
+            label: '${PortfolioData.name}, back to top',
+            excludeSemantics: true,
+            child: HoverBuilder(
+              onTap: onTap,
+              builder: (context, hovered) => Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _LogoPhoto(hovered: hovered),
+                  const SizedBox(width: 12),
+                  AnimatedDefaultTextStyle(
+                    duration: const Duration(milliseconds: 200),
+                    style: AppText.heading(18).copyWith(
+                      color: hovered
+                          ? AppColors.accentLight
+                          : AppColors.textPrimary,
+                    ),
+                    child: const Text(PortfolioData.name),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LogoPhoto extends StatelessWidget {
+  const _LogoPhoto({required this.hovered});
+
+  final bool hovered;
+
+  static const _size = 36.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      width: _size,
+      height: _size,
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: AppColors.gradient,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.accent.withValues(alpha: hovered ? 0.5 : 0.2),
+            blurRadius: hovered ? 16 : 8,
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          PortfolioData.profileImage,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => ColoredBox(
+            color: AppColors.accentDeep,
+            child: Center(
+              child: Text(
+                PortfolioData.initials,
+                style: AppText.heading(13).copyWith(color: Colors.white),
+              ),
+            ),
+          ),
         ),
       ),
     );
