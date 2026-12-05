@@ -29,7 +29,9 @@ class HeroSection extends StatelessWidget {
     return BlocProvider(
       create: (_) => TypewriterCubit(PortfolioData.roles),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: MediaQuery.sizeOf(context).height),
+        constraints: BoxConstraints(
+          minHeight: MediaQuery.sizeOf(context).height,
+        ),
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -134,8 +136,9 @@ class _HeroIntro extends StatelessWidget {
               PillButton.outlined(
                 label: 'View Projects',
                 icon: Icons.arrow_forward_rounded,
-                onPressed: () =>
-                    context.read<NavigationCubit>().goTo(PortfolioSection.projects),
+                onPressed: () => context.read<NavigationCubit>().goTo(
+                  PortfolioSection.projects,
+                ),
               ),
             ],
           ),
@@ -147,7 +150,8 @@ class _HeroIntro extends StatelessWidget {
             alignment: wrapAlign,
             spacing: 14,
             children: [
-              for (final link in PortfolioData.socials) SocialIconButton(link: link),
+              for (final link in PortfolioData.socials)
+                SocialIconButton(link: link),
             ],
           ),
         ),
@@ -176,8 +180,10 @@ class _AvatarState extends State<_Avatar> with TickerProviderStateMixin {
     duration: const Duration(seconds: 3),
   )..repeat(reverse: true);
 
-  late final Animation<double> _floatCurve =
-      CurvedAnimation(parent: _float, curve: Curves.easeInOut);
+  late final Animation<double> _floatCurve = CurvedAnimation(
+    parent: _float,
+    curve: Curves.easeInOut,
+  );
 
   @override
   void dispose() {
@@ -242,7 +248,8 @@ class _AvatarState extends State<_Avatar> with TickerProviderStateMixin {
               alignment: Alignment.center,
               child: Text(
                 PortfolioData.initials,
-                style: AppText.heading(size * 0.3).copyWith(color: Colors.white),
+                style: AppText.heading(size * 0.3)
+                    .copyWith(color: Colors.white),
               ),
             ),
           ],

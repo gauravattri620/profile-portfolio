@@ -21,12 +21,17 @@ class NavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isScrolled = context.select((NavigationCubit c) => c.state.isScrolled);
+    final isScrolled = context.select(
+      (NavigationCubit c) => c.state.isScrolled,
+    );
     final mobile = context.isMobile;
 
     return ClipRect(
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: isScrolled ? 14 : 0, sigmaY: isScrolled ? 14 : 0),
+        filter: ImageFilter.blur(
+          sigmaX: isScrolled ? 14 : 0,
+          sigmaY: isScrolled ? 14 : 0,
+        ),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           height: Breakpoints.navBarHeight,
@@ -47,11 +52,15 @@ class NavBar extends StatelessWidget {
               const Spacer(),
               if (mobile)
                 IconButton(
-                  icon: const Icon(Icons.menu_rounded, color: AppColors.textPrimary),
+                  icon: const Icon(
+                    Icons.menu_rounded,
+                    color: AppColors.textPrimary,
+                  ),
                   onPressed: () => Scaffold.of(context).openEndDrawer(),
                 )
               else ...[
-                for (final section in PortfolioSection.navItems) _NavLink(section: section),
+                for (final section in PortfolioSection.navItems)
+                  _NavLink(section: section),
                 const SizedBox(width: 16),
                 PillButton.outlined(
                   label: 'Resume',
@@ -114,7 +123,9 @@ class _NavLink extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: highlighted ? AppColors.textPrimary : AppColors.textSecondary,
+                  color: highlighted
+                      ? AppColors.textPrimary
+                      : AppColors.textSecondary,
                 ),
                 child: Text(section.label),
               ),

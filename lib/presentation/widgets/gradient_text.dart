@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class GradientText extends StatelessWidget {
-  GradientText(String text, {super.key, required TextStyle style, TextAlign? textAlign})
-      : child = Text(text, style: style, textAlign: textAlign);
+  GradientText(
+    String text, {
+    super.key,
+    required TextStyle style,
+    TextAlign? textAlign,
+  }) : child = Text(text, style: style, textAlign: textAlign);
 
   const GradientText.builder({super.key, required this.child});
 

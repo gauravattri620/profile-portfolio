@@ -18,7 +18,10 @@ class AboutSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final mobile = context.isMobile;
     final bio = Reveal(
-      child: Text(PortfolioData.about, style: AppText.body(size: mobile ? 16 : 18)),
+      child: Text(
+        PortfolioData.about,
+        style: AppText.body(size: mobile ? 16 : 18),
+      ),
     );
     final stats = Column(
       children: [
@@ -64,7 +67,10 @@ class _StatCard extends StatelessWidget {
           SizedBox(
             width: 130,
             child: GradientText.builder(
-              child: AnimatedCounter(value: stat.value, style: AppText.heading(40)),
+              child: AnimatedCounter(
+                value: stat.value,
+                style: AppText.heading(40),
+              ),
             ),
           ),
           Expanded(child: Text(stat.label, style: AppText.body())),

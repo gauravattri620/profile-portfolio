@@ -72,7 +72,9 @@ class _SkillChip extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
-                    color: hovered ? AppColors.textPrimary : AppColors.textSecondary,
+                    color: hovered
+                        ? AppColors.textPrimary
+                        : AppColors.textSecondary,
                   ),
                 ),
               ],

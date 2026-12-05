@@ -11,7 +11,11 @@ class TypewriterState extends Equatable {
   final int visibleChars;
   final bool isDeleting;
 
-  TypewriterState copyWith({int? wordIndex, int? visibleChars, bool? isDeleting}) {
+  TypewriterState copyWith({
+    int? wordIndex,
+    int? visibleChars,
+    bool? isDeleting,
+  }) {
     return TypewriterState(
       wordIndex: wordIndex ?? this.wordIndex,
       visibleChars: visibleChars ?? this.visibleChars,

@@ -7,6 +7,12 @@ abstract final class PortfolioData {
   static const initials = 'YN';
   static const email = 'you@example.com';
 
+  static const whatsappNumber = '910000000000';
+  static const whatsappGreeting =
+      "Hi! I came across your portfolio and I'd love to connect.";
+  static String get whatsappChatUrl =>
+      'https://wa.me/$whatsappNumber?text=${Uri.encodeComponent(whatsappGreeting)}';
+
   static const resumePath = 'resume.pdf';
   static const resumeFileName = 'Your_Name_Resume.pdf';
 
@@ -54,22 +60,19 @@ abstract final class PortfolioData {
   static const projects = [
     Project(
       title: 'Project One',
-      description:
-          'A short description of the app, the problem it solves and your role in building it.',
+      description: 'A short description of the app, the problem it solves and your role in building it.',
       tags: ['Flutter', 'Firebase', 'Bloc'],
       link: 'https://github.com/',
     ),
     Project(
       title: 'Project Two',
-      description:
-          'Highlight a measurable result: downloads, ratings, performance gains or users served.',
+      description: 'Highlight a measurable result: downloads, ratings, performance gains or users served.',
       tags: ['Flutter', 'REST', 'Riverpod'],
       link: 'https://play.google.com/',
     ),
     Project(
       title: 'Project Three',
-      description:
-          'Describe an interesting technical challenge you solved along the way.',
+      description: 'Describe an interesting technical challenge you solved along the way.',
       tags: ['Flutter Web', 'Animations'],
     ),
   ];
@@ -91,8 +94,25 @@ abstract final class PortfolioData {
   ];
 
   static const socials = [
-    SocialLink(label: 'GitHub', url: 'https://github.com/', icon: Icons.code_rounded),
-    SocialLink(label: 'LinkedIn', url: 'https://linkedin.com/', icon: Icons.work_outline_rounded),
-    SocialLink(label: 'Email', url: 'mailto:$email', icon: Icons.mail_outline_rounded),
+    SocialLink(
+      label: 'GitHub',
+      url: 'https://github.com/',
+      icon: Icons.code_rounded,
+    ),
+    SocialLink(
+      label: 'LinkedIn',
+      url: 'https://linkedin.com/',
+      icon: Icons.work_outline_rounded,
+    ),
+    SocialLink(
+      label: 'WhatsApp',
+      url: 'https://wa.me/$whatsappNumber',
+      icon: Icons.chat_outlined,
+    ),
+    SocialLink(
+      label: 'Email',
+      url: 'mailto:$email',
+      icon: Icons.mail_outline_rounded,
+    ),
   ];
 }

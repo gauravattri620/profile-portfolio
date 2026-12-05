@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import 'hover_builder.dart';
+import 'magnetic.dart';
 
 enum PillButtonVariant { filled, outlined }
 
@@ -33,41 +34,44 @@ class PillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HoverBuilder(
-      onTap: onPressed,
-      builder: (context, hovered) => AnimatedScale(
-        scale: hovered ? 1.05 : 1,
-        duration: const Duration(milliseconds: 200),
-        child: AnimatedContainer(
+    return Magnetic(
+      child: HoverBuilder(
+        onTap: onPressed,
+        builder: (context, hovered) => AnimatedScale(
+          scale: hovered ? 1.05 : 1,
           duration: const Duration(milliseconds: 200),
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 18 : 26,
-            vertical: compact ? 10 : 16,
-          ),
-          decoration: _decoration(hovered),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: 18, color: _foreground),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  color: _foreground,
-                  fontWeight: FontWeight.w600,
-                  fontSize: compact ? 14 : 15,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? 18 : 26,
+              vertical: compact ? 10 : 16,
+            ),
+            decoration: _decoration(hovered),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 18, color: _foreground),
+                  const SizedBox(width: 10),
+                ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: _foreground,
+                    fontWeight: FontWeight.w600,
+                    fontSize: compact ? 14 : 15,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Color get _foreground => _isFilled ? AppColors.onAccent : AppColors.textPrimary;
+  Color get _foreground =>
+      _isFilled ? AppColors.onAccent : AppColors.textPrimary;
 
   BoxDecoration _decoration(bool hovered) {
     final radius = BorderRadius.circular(50);
@@ -85,7 +89,9 @@ class PillButton extends StatelessWidget {
       );
     }
     return BoxDecoration(
-      color: hovered ? AppColors.accent.withValues(alpha: 0.1) : Colors.transparent,
+      color: hovered
+          ? AppColors.accent.withValues(alpha: 0.1)
+          : Colors.transparent,
       borderRadius: radius,
       border: Border.all(
         color: hovered ? AppColors.accent : AppColors.border,

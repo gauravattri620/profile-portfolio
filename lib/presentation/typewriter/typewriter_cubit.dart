@@ -11,8 +11,8 @@ class TypewriterCubit extends Cubit<TypewriterState> {
     this.deleteDelay = const Duration(milliseconds: 40),
     this.holdDelay = const Duration(milliseconds: 1600),
     this.nextWordDelay = const Duration(milliseconds: 300),
-  })  : assert(words.isNotEmpty),
-        super(const TypewriterState()) {
+  }) : assert(words.isNotEmpty),
+       super(const TypewriterState()) {
     _schedule(nextWordDelay);
   }
 

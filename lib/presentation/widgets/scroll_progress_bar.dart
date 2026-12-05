@@ -9,7 +9,9 @@ class ScrollProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = context.select((NavigationCubit c) => c.state.scrollProgress);
+    final progress = context.select(
+      (NavigationCubit c) => c.state.scrollProgress,
+    );
     return Align(
       alignment: Alignment.centerLeft,
       child: FractionallySizedBox(

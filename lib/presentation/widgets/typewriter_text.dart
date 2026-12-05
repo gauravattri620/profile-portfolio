@@ -39,7 +39,10 @@ class _TypewriterTextState extends State<TypewriterText>
         ),
         FadeTransition(
           opacity: _caret,
-          child: Text('|', style: widget.style.copyWith(fontWeight: FontWeight.w300)),
+          child: Text(
+            '|',
+            style: widget.style.copyWith(fontWeight: FontWeight.w300),
+          ),
         ),
       ],
     );

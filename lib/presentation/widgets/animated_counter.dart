@@ -20,8 +20,10 @@ class _AnimatedCounterState extends State<AnimatedCounter>
     vsync: this,
     duration: const Duration(milliseconds: 1800),
   );
-  late final Animation<double> _curve =
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutExpo);
+  late final Animation<double> _curve = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeOutExpo,
+  );
 
   late final RegExpMatch? _match = _pattern.firstMatch(widget.value);
 
@@ -43,8 +45,10 @@ class _AnimatedCounterState extends State<AnimatedCounter>
     final suffix = match.group(2)!;
     return AnimatedBuilder(
       animation: _curve,
-      builder: (context, _) =>
-          Text('${(target * _curve.value).round()}$suffix', style: widget.style),
+      builder: (context, _) => Text(
+        '${(target * _curve.value).round()}$suffix',
+        style: widget.style,
+      ),
     );
   }
 }

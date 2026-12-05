@@ -24,7 +24,8 @@ class ScrollService {
     final threshold = controller.position.viewportDimension * 0.4;
     var current = PortfolioSection.home;
     for (final section in PortfolioSection.values) {
-      final box = keys[section]?.currentContext?.findRenderObject() as RenderBox?;
+      final box =
+          keys[section]?.currentContext?.findRenderObject() as RenderBox?;
       if (box == null || !box.attached) continue;
       if (box.localToGlobal(Offset.zero).dy <= threshold) current = section;
     }

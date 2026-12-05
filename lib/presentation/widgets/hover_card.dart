@@ -9,11 +9,13 @@ class HoverCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.padding = const EdgeInsets.all(28),
+    this.lift = 8,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final EdgeInsets padding;
+  final double lift;
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +24,15 @@ class HoverCard extends StatelessWidget {
       builder: (context, hovered) => AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
-        transform: Matrix4.translationValues(0, hovered ? -8 : 0, 0),
+        transform: Matrix4.translationValues(0, hovered ? -lift : 0, 0),
         padding: padding,
         decoration: BoxDecoration(
           color: AppColors.surface.withValues(alpha: 0.75),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: hovered ? AppColors.accent.withValues(alpha: 0.6) : AppColors.border,
+            color: hovered
+                ? AppColors.accent.withValues(alpha: 0.6)
+                : AppColors.border,
           ),
           boxShadow: [
             BoxShadow(

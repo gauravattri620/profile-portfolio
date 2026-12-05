@@ -40,13 +40,13 @@ class _HomeView extends StatelessWidget {
       downloadFile(PortfolioData.resumePath, PortfolioData.resumeFileName);
 
   Widget _sectionFor(PortfolioSection section) => switch (section) {
-        PortfolioSection.home => HeroSection(onResumePressed: _downloadResume),
-        PortfolioSection.about => const AboutSection(),
-        PortfolioSection.skills => const SkillsSection(),
-        PortfolioSection.projects => const ProjectsSection(),
-        PortfolioSection.experience => const ExperienceSection(),
-        PortfolioSection.contact => const ContactSection(),
-      };
+    PortfolioSection.home => HeroSection(onResumePressed: _downloadResume),
+    PortfolioSection.about => const AboutSection(),
+    PortfolioSection.skills => const SkillsSection(),
+    PortfolioSection.projects => const ProjectsSection(),
+    PortfolioSection.experience => const ExperienceSection(),
+    PortfolioSection.contact => const ContactSection(),
+  };
 
   @override
   Widget build(BuildContext context) {

@@ -43,7 +43,11 @@ class SectionContainer extends StatelessWidget {
 }
 
 class ContentWidth extends StatelessWidget {
-  const ContentWidth({super.key, required this.child, this.padding = EdgeInsets.zero});
+  const ContentWidth({
+    super.key,
+    required this.child,
+    this.padding = EdgeInsets.zero,
+  });
 
   final Widget child;
   final EdgeInsets padding;
@@ -52,7 +56,9 @@ class ContentWidth extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: Breakpoints.maxContentWidth),
+        constraints: const BoxConstraints(
+          maxWidth: Breakpoints.maxContentWidth,
+        ),
         child: Padding(padding: padding, child: child),
       ),
     );
@@ -60,7 +66,11 @@ class ContentWidth extends StatelessWidget {
 }
 
 class _Heading extends StatelessWidget {
-  const _Heading({required this.number, required this.title, required this.mobile});
+  const _Heading({
+    required this.number,
+    required this.title,
+    required this.mobile,
+  });
 
   final int number;
   final String title;
@@ -78,10 +88,12 @@ class _Heading extends StatelessWidget {
           child: Container(
             height: 1,
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [
-                AppColors.border,
-                AppColors.border.withValues(alpha: 0),
-              ]),
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.border,
+                  AppColors.border.withValues(alpha: 0),
+                ],
+              ),
             ),
           ),
         ),

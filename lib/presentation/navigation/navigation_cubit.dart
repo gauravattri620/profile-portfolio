@@ -14,12 +14,14 @@ class NavigationCubit extends Cubit<NavigationState> {
   void _onScroll() {
     final position = _scrollService.controller.position;
     final max = position.maxScrollExtent;
-    emit(state.copyWith(
-      scrollProgress: max > 0 ? (position.pixels / max).clamp(0.0, 1.0) : 0,
-      isScrolled: position.pixels > 20,
-      showBackToTop: position.pixels > position.viewportDimension * 0.8,
-      activeSection: _scrollService.visibleSection(),
-    ));
+    emit(
+      state.copyWith(
+        scrollProgress: max > 0 ? (position.pixels / max).clamp(0.0, 1.0) : 0,
+        isScrolled: position.pixels > 20,
+        showBackToTop: position.pixels > position.viewportDimension * 0.8,
+        activeSection: _scrollService.visibleSection(),
+      ),
+    );
   }
 
   Future<void> goTo(PortfolioSection section) async {

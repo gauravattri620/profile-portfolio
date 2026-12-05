@@ -7,12 +7,12 @@ void main() {
   const tick = Duration(milliseconds: 10);
 
   TypewriterCubit buildCubit() => TypewriterCubit(
-        const ['ab', 'c'],
-        typeDelay: tick,
-        deleteDelay: tick,
-        holdDelay: tick,
-        nextWordDelay: tick,
-      );
+    const ['ab', 'c'],
+    typeDelay: tick,
+    deleteDelay: tick,
+    holdDelay: tick,
+    nextWordDelay: tick,
+  );
 
   test('types a word, deletes it and moves to the next one', () {
     fakeAsync((async) {

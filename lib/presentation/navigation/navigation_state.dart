@@ -30,6 +30,10 @@ class NavigationState extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [activeSection, scrollProgress, isScrolled, showBackToTop];
+  List<Object?> get props => [
+    activeSection,
+    scrollProgress,
+    isScrolled,
+    showBackToTop,
+  ];
 }

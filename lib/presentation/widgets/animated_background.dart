@@ -41,7 +41,8 @@ class _BlobPainter extends CustomPainter {
   final Animation<double> animation;
 
   static const _gridGap = 32.0;
-  static final _dotPaint = Paint()..color = AppColors.accentLight.withValues(alpha: 0.04);
+  static final _dotPaint = Paint()
+    ..color = AppColors.accentLight.withValues(alpha: 0.04);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -53,12 +54,33 @@ class _BlobPainter extends CustomPainter {
     final h = size.height;
     final radius = math.max(w, h) * 0.22;
 
-    _paintBlob(canvas, AppColors.accentDeep, radius,
-        Offset(w * (0.2 + 0.08 * math.sin(angle)), h * (0.25 + 0.1 * math.cos(angle))));
-    _paintBlob(canvas, AppColors.accent, radius * 1.1,
-        Offset(w * (0.8 + 0.08 * math.cos(angle * 1.3)), h * (0.3 + 0.12 * math.sin(angle))));
-    _paintBlob(canvas, AppColors.accentNavy, radius * 0.9,
-        Offset(w * (0.55 + 0.12 * math.sin(angle * 0.7)), h * (0.85 + 0.06 * math.cos(angle))));
+    _paintBlob(
+      canvas,
+      AppColors.accentDeep,
+      radius,
+      Offset(
+        w * (0.2 + 0.08 * math.sin(angle)),
+        h * (0.25 + 0.1 * math.cos(angle)),
+      ),
+    );
+    _paintBlob(
+      canvas,
+      AppColors.accent,
+      radius * 1.1,
+      Offset(
+        w * (0.8 + 0.08 * math.cos(angle * 1.3)),
+        h * (0.3 + 0.12 * math.sin(angle)),
+      ),
+    );
+    _paintBlob(
+      canvas,
+      AppColors.accentNavy,
+      radius * 0.9,
+      Offset(
+        w * (0.55 + 0.12 * math.sin(angle * 0.7)),
+        h * (0.85 + 0.06 * math.cos(angle)),
+      ),
+    );
   }
 
   void _paintGlow(Canvas canvas, Size size) {
