@@ -1,2 +1,60 @@
 # profile-portfolio
-This is my profile portfolio
+
+My personal portfolio: a single-page Flutter web app with scroll animations, a downloadable resume and a Flutter Blue theme.
+
+## Features
+
+- One page with Hero, About, Skills, Projects, Experience and Contact sections
+- Fade-and-slide reveal as sections scroll into view, a typing role line, count-up stats and a floating avatar
+- Sticky frosted navbar that highlights the current section and scrolls smoothly when clicked
+- Scroll progress bar and back-to-top button
+- Resume download from the hero, navbar and mobile menu
+- Responsive layout with a side menu below 800px
+
+## Tech stack
+
+- Flutter (web)
+- [flutter_bloc](https://pub.dev/packages/flutter_bloc) Cubits with [equatable](https://pub.dev/packages/equatable) states
+- [google_fonts](https://pub.dev/packages/google_fonts) (Outfit), [url_launcher](https://pub.dev/packages/url_launcher), [web](https://pub.dev/packages/web)
+
+## Getting started
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+Run the tests and build for release:
+
+```bash
+flutter test
+flutter build web
+```
+
+The release build is written to `build/web`.
+
+## Making it yours
+
+| What | Where |
+|---|---|
+| Name, roles, bio, stats, skills, projects, experience, social links | `lib/data/portfolio_data.dart` |
+| Resume PDF | `web/resume.pdf` |
+| Theme colours | `lib/core/theme/app_colors.dart` |
+| Fonts and text styles | `lib/core/theme/app_theme.dart` |
+| Page title and meta description | `web/index.html` |
+
+## Project structure
+
+```
+lib/
+├── main.dart, app.dart
+├── core/            theme, breakpoints, link and file-download helpers
+├── data/            models and portfolio content
+└── presentation/
+    ├── navigation/  NavigationCubit, ScrollService, section enum
+    ├── typewriter/  TypewriterCubit
+    ├── home/        HomePage and its sections
+    └── widgets/     reusable UI and animation widgets
+```
+
+State is kept in Cubits: `NavigationCubit` tracks the active section, scroll progress and back-to-top visibility, and `TypewriterCubit` drives the rotating role text. Hover effects and looping animations are local to their widgets.
