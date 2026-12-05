@@ -5,6 +5,7 @@ import 'models/models.dart';
 abstract final class PortfolioData {
   static const name = 'Gaurav Attri';
   static const initials = 'GA';
+  static const profileImage = 'assets/images/profile.webp';
   static const email = 'gauravattri620@gmail.com';
 
   static const whatsappNumber = '919815759556';

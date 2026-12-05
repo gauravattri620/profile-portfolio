@@ -185,6 +185,14 @@ class _AvatarState extends State<_Avatar> with TickerProviderStateMixin {
     curve: Curves.easeInOut,
   );
 
+  static const _photo = AssetImage(PortfolioData.profileImage);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(_photo, context, onError: (_, _) {});
+  }
+
   @override
   void dispose() {
     _rotation.dispose();
@@ -236,7 +244,7 @@ class _AvatarState extends State<_Avatar> with TickerProviderStateMixin {
               ),
             ),
             Container(
-              margin: EdgeInsets.all(size * 0.045),
+              margin: EdgeInsets.all(size * 0.035),
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
@@ -246,14 +254,36 @@ class _AvatarState extends State<_Avatar> with TickerProviderStateMixin {
                 ),
               ),
               alignment: Alignment.center,
-              child: Text(
-                PortfolioData.initials,
-                style: AppText.heading(size * 0.3)
-                    .copyWith(color: Colors.white),
+              child: ClipOval(
+                child: Image(
+                  image: _photo,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
+                  semanticLabel: PortfolioData.name,
+                  errorBuilder: (context, error, stackTrace) =>
+                      _Initials(size: size),
+                ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _Initials extends StatelessWidget {
+  const _Initials({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        PortfolioData.initials,
+        style: AppText.heading(size * 0.3).copyWith(color: Colors.white),
       ),
     );
   }
