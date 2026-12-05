@@ -2,6 +2,8 @@
 
 My personal portfolio: a single-page Flutter web app with scroll animations, a downloadable resume and a Flutter Blue theme.
 
+Live at **https://gaurav-attri.web.app**
+
 ## Features
 
 - One page with Hero, About, Skills, Projects, Experience and Contact sections
@@ -15,7 +17,9 @@ My personal portfolio: a single-page Flutter web app with scroll animations, a d
 
 - Flutter (web)
 - [flutter_bloc](https://pub.dev/packages/flutter_bloc) Cubits with [equatable](https://pub.dev/packages/equatable) states
-- [google_fonts](https://pub.dev/packages/google_fonts) (Outfit), [url_launcher](https://pub.dev/packages/url_launcher), [web](https://pub.dev/packages/web)
+- Outfit font bundled in `assets/fonts`
+- [url_launcher](https://pub.dev/packages/url_launcher), [web](https://pub.dev/packages/web), [share_plus](https://pub.dev/packages/share_plus) and [path_provider](https://pub.dev/packages/path_provider) for resume download on mobile and Windows
+- Firebase Hosting
 
 ## Getting started
 
@@ -32,6 +36,14 @@ flutter build web
 ```
 
 The release build is written to `build/web`.
+
+## Deploying
+
+Hosted on Firebase (project `gaurav-attri`). After building:
+
+```bash
+firebase deploy --only hosting
+```
 
 ## Making it yours
 
