@@ -25,6 +25,8 @@ class NavBar extends StatelessWidget {
       (NavigationCubit c) => c.state.isScrolled,
     );
     final mobile = context.isMobile;
+    final safeArea = MediaQuery.paddingOf(context);
+    final horizontal = mobile ? 20.0 : 40.0;
 
     return ClipRect(
       child: BackdropFilter(
@@ -34,7 +36,7 @@ class NavBar extends StatelessWidget {
         ),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          height: Breakpoints.navBarHeight,
+          height: Breakpoints.navBarHeight + safeArea.top,
           decoration: BoxDecoration(
             color: isScrolled
                 ? AppColors.background.withValues(alpha: 0.7)
@@ -45,7 +47,12 @@ class NavBar extends StatelessWidget {
               ),
             ),
           ),
-          padding: EdgeInsets.symmetric(horizontal: mobile ? 20 : 40),
+          padding: EdgeInsets.fromLTRB(
+            horizontal + safeArea.left,
+            safeArea.top,
+            horizontal + safeArea.right,
+            0,
+          ),
           child: Row(
             children: [
               _Logo(onTap: () => context.read<NavigationCubit>().backToTop()),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/layout/breakpoints.dart';
 import 'portfolio_section.dart';
 
 class ScrollService {
@@ -13,8 +14,18 @@ class ScrollService {
 
   Future<void> scrollTo(PortfolioSection section) async {
     final context = keys[section]?.currentContext;
-    if (context == null) return;
-    await Scrollable.ensureVisible(context, duration: _duration, curve: _curve);
+    final box = context?.findRenderObject() as RenderBox?;
+    if (context == null || box == null || !controller.hasClients) return;
+
+    final topInset =
+        Breakpoints.navBarHeight + MediaQuery.paddingOf(context).top;
+    final position = controller.position;
+    final target =
+        (position.pixels + box.localToGlobal(Offset.zero).dy - topInset).clamp(
+          position.minScrollExtent,
+          position.maxScrollExtent,
+        );
+    await controller.animateTo(target, duration: _duration, curve: _curve);
   }
 
   Future<void> scrollToTop() =>

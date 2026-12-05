@@ -81,7 +81,11 @@ class _HomeView extends StatelessWidget {
               ],
             ),
           ),
-          const Positioned(right: 24, bottom: 24, child: BackToTopButton()),
+          Positioned(
+            right: 24 + MediaQuery.paddingOf(context).right,
+            bottom: 24 + MediaQuery.paddingOf(context).bottom,
+            child: const BackToTopButton(),
+          ),
         ],
       ),
     );

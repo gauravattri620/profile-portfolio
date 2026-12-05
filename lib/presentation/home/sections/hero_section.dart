@@ -24,6 +24,7 @@ class HeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mobile = context.isMobile;
+    final safeArea = MediaQuery.paddingOf(context);
     final intro = _HeroIntro(onResumePressed: onResumePressed, mobile: mobile);
 
     return BlocProvider(
@@ -38,9 +39,9 @@ class HeroSection extends StatelessWidget {
             ContentWidth(
               padding: EdgeInsets.fromLTRB(
                 mobile ? 20 : 40,
-                Breakpoints.navBarHeight + 40,
+                Breakpoints.navBarHeight + safeArea.top + 40,
                 mobile ? 20 : 40,
-                mobile ? 100 : 80,
+                (mobile ? 100 : 80) + safeArea.bottom,
               ),
               child: mobile
                   ? Column(
@@ -62,7 +63,10 @@ class HeroSection extends StatelessWidget {
                       ],
                     ),
             ),
-            const Positioned(bottom: 28, child: _ScrollHint()),
+            Positioned(
+              bottom: 28 + safeArea.bottom,
+              child: const _ScrollHint(),
+            ),
           ],
         ),
       ),
