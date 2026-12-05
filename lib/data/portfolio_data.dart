@@ -18,7 +18,7 @@ abstract final class PortfolioData {
   static const resumeFileName = 'Gaurav_Attri_Resume.pdf';
 
   static const roles = [
-    'Senior Flutter Developer',
+    'Flutter Developer',
     'Mobile App Engineer',
     'Cross-Platform Specialist',
   ];
@@ -28,7 +28,7 @@ abstract final class PortfolioData {
       'backed by 4+ years of shipping mobile apps from idea to the store.';
 
   static const about =
-      "I'm a Senior Flutter Developer at One5Lab in Mohali, Punjab. "
+      "I'm a Flutter Developer at One5Lab in Mohali, Punjab. "
       'I started out in Android development in 2022, shipping several apps to the Play Store, '
       'before moving to Flutter in 2024. My first Flutter project, ANRML, I built single-handedly '
       'from an empty repo to a live release. Today I build cross-platform apps with a focus on '
@@ -246,12 +246,12 @@ abstract final class PortfolioData {
 
   static const experience = [
     Experience(
-      role: 'Senior Flutter Developer',
+      role: 'Flutter Developer',
       company: 'One5Lab · Mohali, Punjab',
       period: 'Sep 2025 – Present',
       summary:
-          'Joined as a Flutter Developer and was promoted to Senior Flutter Developer, '
-          'building and shipping cross-platform apps with Flutter.',
+          'Building and shipping cross-platform Android and iOS apps with Flutter, '
+          'owning features end to end.',
     ),
     Experience(
       role: 'Junior Android Developer',
