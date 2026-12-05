@@ -50,6 +50,76 @@
     "sameAs": ["https://www.linkedin.com/in/gaurav-attri-0456b51b4"]
   }
   </script>
+
+  <style>
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: radial-gradient(circle at 50% 40%, #0D3A66 0%, #071526 60%);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: opacity 450ms ease, visibility 450ms ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #splash .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: url("icons/Icon-192.png") center / cover;
+      animation: splash-pulse 1.8s ease-in-out infinite;
+    }
+
+    #splash .name {
+      color: #EAF4FF;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    #splash .bar {
+      position: relative;
+      width: 140px;
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #1F3A5A;
+    }
+
+    #splash .bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #0175C2, #13B9FD);
+      animation: splash-slide 1.2s ease-in-out infinite;
+    }
+
+    @keyframes splash-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(19, 185, 253, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 0 16px rgba(19, 185, 253, 0); transform: scale(1.04); }
+    }
+
+    @keyframes splash-slide {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #splash .logo, #splash .bar::after { animation: none; }
+    }
+  </style>
+  <noscript><style>#splash { display: none; }</style></noscript>
 </head>
 
 <body style="background-color: #071526; margin: 0;">
@@ -62,6 +132,18 @@
         <a style="color: #7DD9FF;" href="https://www.linkedin.com/in/gaurav-attri-0456b51b4">LinkedIn</a>.</p>
     </main>
   </noscript>
+  <div id="splash" role="status" aria-label="Loading portfolio">
+    <div class="logo"></div>
+    <div class="name">Gaurav Attri</div>
+    <div class="bar"></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      splash.classList.add('hide');
+      splash.addEventListener('transitionend', function () { splash.remove(); }, { once: true });
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 
