@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
@@ -7,7 +6,7 @@ abstract final class AppTheme {
   static ThemeData get dark {
     return ThemeData(
       brightness: Brightness.dark,
-      fontFamily: GoogleFonts.outfit().fontFamily,
+      fontFamily: AppText.family,
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: const ColorScheme.dark(
         primary: AppColors.accent,
@@ -21,7 +20,10 @@ abstract final class AppTheme {
 }
 
 abstract final class AppText {
-  static TextStyle heading(double size) => GoogleFonts.outfit(
+  static const family = 'Outfit';
+
+  static TextStyle heading(double size) => TextStyle(
+    fontFamily: family,
     fontSize: size,
     fontWeight: FontWeight.w700,
     color: AppColors.textPrimary,
@@ -32,10 +34,12 @@ abstract final class AppText {
   static TextStyle body({
     double size = 16,
     Color color = AppColors.textSecondary,
-  }) => GoogleFonts.outfit(fontSize: size, color: color, height: 1.7);
+  }) =>
+      TextStyle(fontFamily: family, fontSize: size, color: color, height: 1.7);
 
   static TextStyle label({double size = 14, Color color = AppColors.accent}) =>
-      GoogleFonts.outfit(
+      TextStyle(
+        fontFamily: family,
         fontSize: size,
         color: color,
         fontWeight: FontWeight.w600,

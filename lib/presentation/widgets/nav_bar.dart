@@ -202,6 +202,7 @@ class _NavLink extends StatelessWidget {
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 200),
                 style: TextStyle(
+                  fontFamily: AppText.family,
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
                   color: highlighted
