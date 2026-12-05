@@ -23,29 +23,35 @@ class BackToTopButton extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         child: IgnorePointer(
           ignoring: !visible,
-          child: Magnetic(
-            strength: 0.4,
-            child: HoverBuilder(
-              onTap: context.read<NavigationCubit>().backToTop,
-              builder: (context, hovered) => AnimatedScale(
-                scale: hovered ? 1.1 : 1,
-                duration: const Duration(milliseconds: 200),
-                child: Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.gradient,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.accent.withValues(alpha: 0.4),
-                        blurRadius: 20,
+          child: ExcludeFocus(
+            excluding: !visible,
+            child: Semantics(
+              label: 'Back to top',
+              child: Magnetic(
+                strength: 0.4,
+                child: HoverBuilder(
+                  onTap: context.read<NavigationCubit>().backToTop,
+                  builder: (context, hovered) => AnimatedScale(
+                    scale: hovered ? 1.1 : 1,
+                    duration: const Duration(milliseconds: 200),
+                    child: Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        gradient: AppColors.gradient,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.accent.withValues(alpha: 0.4),
+                            blurRadius: 20,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.arrow_upward_rounded,
-                    color: Colors.white,
+                      child: const Icon(
+                        Icons.arrow_upward_rounded,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -98,35 +98,38 @@ class _Logo extends StatelessWidget {
 
     return IgnorePointer(
       ignoring: !visible,
-      child: AnimatedOpacity(
-        opacity: visible ? 1 : 0,
-        duration: _duration,
-        curve: Curves.easeOut,
-        child: AnimatedSlide(
-          offset: visible ? Offset.zero : const Offset(-0.08, 0),
+      child: ExcludeFocus(
+        excluding: !visible,
+        child: AnimatedOpacity(
+          opacity: visible ? 1 : 0,
           duration: _duration,
-          curve: Curves.easeOutCubic,
-          child: Semantics(
-            button: true,
-            label: '${PortfolioData.name}, back to top',
-            excludeSemantics: true,
-            child: HoverBuilder(
-              onTap: onTap,
-              builder: (context, hovered) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _LogoPhoto(hovered: hovered),
-                  const SizedBox(width: 12),
-                  AnimatedDefaultTextStyle(
-                    duration: const Duration(milliseconds: 200),
-                    style: AppText.heading(18).copyWith(
-                      color: hovered
-                          ? AppColors.accentLight
-                          : AppColors.textPrimary,
+          curve: Curves.easeOut,
+          child: AnimatedSlide(
+            offset: visible ? Offset.zero : const Offset(-0.08, 0),
+            duration: _duration,
+            curve: Curves.easeOutCubic,
+            child: Semantics(
+              button: true,
+              label: '${PortfolioData.name}, back to top',
+              excludeSemantics: true,
+              child: HoverBuilder(
+                onTap: onTap,
+                builder: (context, hovered) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _LogoPhoto(hovered: hovered),
+                    const SizedBox(width: 12),
+                    AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 200),
+                      style: AppText.heading(18).copyWith(
+                        color: hovered
+                            ? AppColors.accentLight
+                            : AppColors.textPrimary,
+                      ),
+                      child: const Text(PortfolioData.name),
                     ),
-                    child: const Text(PortfolioData.name),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

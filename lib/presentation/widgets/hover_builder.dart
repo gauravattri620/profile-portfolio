@@ -12,23 +12,45 @@ class HoverBuilder extends StatefulWidget {
 
 class _HoverBuilderState extends State<HoverBuilder> {
   bool _isHovered = false;
+  bool _isFocused = false;
 
   void _setHovered(bool value) {
     if (_isHovered != value) setState(() => _isHovered = value);
   }
 
+  void _setFocused(bool value) {
+    if (_isFocused != value) setState(() => _isFocused = value);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: widget.onTap != null
-          ? SystemMouseCursors.click
-          : MouseCursor.defer,
+    final onTap = widget.onTap;
+    final content = MouseRegion(
+      cursor: onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
       onEnter: (_) => _setHovered(true),
       onExit: (_) => _setHovered(false),
       child: GestureDetector(
-        onTap: widget.onTap,
+        onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        child: widget.builder(context, _isHovered),
+        child: widget.builder(context, _isHovered || _isFocused),
+      ),
+    );
+
+    if (onTap == null) return content;
+
+    return Semantics(
+      button: true,
+      child: FocusableActionDetector(
+        onShowFocusHighlight: _setFocused,
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              onTap();
+              return null;
+            },
+          ),
+        },
+        child: content,
       ),
     );
   }
